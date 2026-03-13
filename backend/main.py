@@ -26,7 +26,7 @@ app.add_middleware(
 # ------------------------------------------------------------------
 # PATHS
 # ------------------------------------------------------------------
-BASE_DIR = Path(r"C:\Users\skhmt\OneDrive\Desktop\crop-project")
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 PROCESSED_DIR = BASE_DIR / "data" / "processed"
 RAW_DATA_DIR = BASE_DIR / "data"

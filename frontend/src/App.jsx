@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 
+const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
 function App() {
   const [stateName, setStateName] = useState("");
   const [district, setDistrict] = useState("");
@@ -56,7 +58,7 @@ function App() {
   useEffect(() => {
     async function fetchLocations() {
       try {
-        const resp = await fetch("http://localhost:8000/api/locations");
+        const resp = await fetch(`${API_BASE}/api/locations`);
         const data = await resp.json();
         if (data && Array.isArray(data.locations)) {
           setLocations(data.locations);
@@ -99,7 +101,7 @@ function App() {
     setLoading(true);
     setResult(null);
     try {
-      const resp = await fetch("http://localhost:8000/api/predict", {
+      const resp = await fetch(`${API_BASE}/api/predict`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -123,7 +125,7 @@ function App() {
   const handleUserLogin = async () => {
     setAuthError("");
     try {
-      const resp = await fetch("http://localhost:8000/api/user/login", {
+      const resp = await fetch(`${API_BASE}/api/user/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -149,7 +151,7 @@ function App() {
   const handleUserSignup = async () => {
     setAuthError("");
     try {
-      const resp = await fetch("http://localhost:8000/api/user/signup", {
+      const resp = await fetch(`${API_BASE}/api/user/signup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -175,7 +177,7 @@ function App() {
   const handleAdminLogin = async () => {
     setAuthError("");
     try {
-      const resp = await fetch("http://localhost:8000/api/admin/login", {
+      const resp = await fetch(`${API_BASE}/api/admin/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -208,7 +210,7 @@ function App() {
       return;
     }
     try {
-      const resp = await fetch("http://localhost:8000/api/user/delete", {
+      const resp = await fetch(`${API_BASE}/api/user/delete`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
